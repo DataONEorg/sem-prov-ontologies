@@ -138,10 +138,6 @@ oboInOwl:id rdf:type owl:AnnotationProperty .
 rdfs:comment rdf:type owl:AnnotationProperty .
 
 
-###  http://www.w3.org/2002/07/owl#sameAs
-owl:sameAs rdf:type owl:AnnotationProperty .
-
-
 ###  http://www.w3.org/2004/02/skos/core#altLabel
 skos:altLabel rdf:type owl:AnnotationProperty .
 
@@ -187,7 +183,8 @@ axiom = calculatedUsing only (Sea Ice Extent and Sea Ice Concentration)""" ;
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000518
-odo:ARCRC_00000518 rdf:type owl:ObjectProperty .
+odo:ARCRC_00000518 rdf:type owl:ObjectProperty ;
+                   owl:equivalentProperty <http://www.w3.org/ns/prov#wasInfluencedBy> .
 
 
 #################################################################
@@ -273,7 +270,7 @@ odo:ARCRC_00000006 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0000-0002-5300-3075> ;
                    dc:date "2020-11-04T19:43:19Z"^^xsd:dateTime ;
                    rdfs:label "Sea Surface Temperature Indicator"@en ;
-                   owl:sameAs "http://purl.dataone.org/odo/ECSO_00001523" ;
+                   skos:relatedMatch <http://purl.dataone.org/odo/ECSO_00001523> ;
                    skos:altLabel """SST
 temperature of sea surface
 ocean surface temperature
@@ -287,7 +284,7 @@ odo:ARCRC_00000007 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0000-0002-5300-3075> ;
                    dc:date "2020-11-04T19:43:23Z"^^xsd:dateTime ;
                    rdfs:label "Sea Ice Indicator"@en ;
-                   owl:sameAs "http://purl.obolibrary.org/obo/ENVO_00002200" .
+                   skos:relatedMatch <http://purl.obolibrary.org/obo/ENVO_00002200> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000008
@@ -303,7 +300,8 @@ odo:ARCRC_00000008 rdf:type owl:Class ;
 
 ###  http://purl.dataone.org/odo/ARCRC_00000009
 odo:ARCRC_00000009 rdf:type owl:Class ;
-                   rdfs:subClassOf odo:ARCRC_00000040 .
+                   rdfs:subClassOf odo:ARCRC_00000040 ;
+                   owl:equivalentClass odo:ECSO_00001747 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000010
@@ -649,7 +647,8 @@ odo:ARCRC_00000041 rdf:type owl:Class ;
 
 ###  http://purl.dataone.org/odo/ARCRC_00000042
 odo:ARCRC_00000042 rdf:type owl:Class ;
-                   rdfs:subClassOf odo:ARCRC_00000040 .
+                   rdfs:subClassOf odo:ARCRC_00000040 ;
+                   skos:closeMatch <http://www.purl.dataone.org/odo/ECSO_00010076> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000043
@@ -697,12 +696,14 @@ odo:ARCRC_00000046 rdf:type owl:Class ;
 
 ###  http://purl.dataone.org/odo/ARCRC_00000047
 odo:ARCRC_00000047 rdf:type owl:Class ;
-                   rdfs:subClassOf odo:ARCRC_00000503 .
+                   rdfs:subClassOf odo:ARCRC_00000503 ;
+                   owl:equivalentClass odo:ECSO_00001523 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000048
 odo:ARCRC_00000048 rdf:type owl:Class ;
-                   rdfs:subClassOf odo:ARCRC_00000040 .
+                   rdfs:subClassOf odo:ARCRC_00000040 ;
+                   owl:equivalentClass odo:ECSO_00000516 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000049
@@ -730,7 +731,8 @@ odo:ARCRC_00000050 rdf:type owl:Class ;
 
 ###  http://purl.dataone.org/odo/ARCRC_00000051
 odo:ARCRC_00000051 rdf:type owl:Class ;
-                   rdfs:subClassOf odo:ARCRC_00000502 .
+                   rdfs:subClassOf odo:ARCRC_00000502 ;
+                   owl:equivalentClass odo:ECSO_00001205 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000052
@@ -756,7 +758,8 @@ odo:ARCRC_00000053 rdf:type owl:Class ;
 
 ###  http://purl.dataone.org/odo/ARCRC_00000054
 odo:ARCRC_00000054 rdf:type owl:Class ;
-                   rdfs:subClassOf odo:ARCRC_00000501 .
+                   rdfs:subClassOf odo:ARCRC_00000501 ;
+                   skos:closeMatch odo:ECSO_00002654 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000055
@@ -1325,7 +1328,8 @@ odo:ARCRC_00000504 rdf:type owl:Class ;
 
 ###  http://purl.dataone.org/odo/ARCRC_00000505
 odo:ARCRC_00000505 rdf:type owl:Class ;
-                   rdfs:subClassOf odo:ARCRC_00000506 .
+                   rdfs:subClassOf odo:ARCRC_00000506 ;
+                   skos:broadMatch <https://schema.org/Place> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000506
@@ -1380,58 +1384,17 @@ odo:ARCRC_00000515 rdf:type owl:Class ;
                    skos:altLabel "TI (time-integrated) NDVI" .
 
 
+###  http://purl.dataone.org/odo/ECSO_00000324
+odo:ECSO_00000324 rdf:type owl:Class ;
+                  owl:equivalentClass obo:ENVO_04000013 ;
+                  oboInOwl:id "ECSO_00000324" ;
+                  rdfs:label "Particulate Organic Carbon" ;
+                  skos:altLabel "POC" .
+
+
 #################################################################
 #    Individuals
 #################################################################
-
-###  http://purl.dataone.org/odo/ARCRC_00000009
-odo:ARCRC_00000009 rdf:type owl:NamedIndividual ;
-                   owl:sameAs odo:ECSO_00001747 .
-
-
-###  http://purl.dataone.org/odo/ECSO_00001747
-
-###  http://purl.dataone.org/odo/ARCRC_00000042
-odo:ARCRC_00000042 rdf:type owl:NamedIndividual ;
-                   owl:sameAs <http://www.purl.dataone.org/odo/ECSO_00010076> .
-
-
-###  http://www.purl.dataone.org/odo/ECSO_00010076
-
-###  http://purl.dataone.org/odo/ARCRC_00000047
-odo:ARCRC_00000047 rdf:type owl:NamedIndividual ;
-                   owl:sameAs odo:ECSO_00001523 .
-
-
-###  http://purl.dataone.org/odo/ECSO_00001523
-
-###  http://purl.dataone.org/odo/ARCRC_00000048
-odo:ARCRC_00000048 rdf:type owl:NamedIndividual ;
-                   owl:sameAs odo:ECSO_00000516 .
-
-
-###  http://purl.dataone.org/odo/ECSO_00000516
-
-###  http://purl.dataone.org/odo/ARCRC_00000051
-odo:ARCRC_00000051 rdf:type owl:NamedIndividual ;
-                   owl:sameAs odo:ECSO_00001205 .
-
-
-###  http://purl.dataone.org/odo/ECSO_00001205
-
-###  http://purl.dataone.org/odo/ARCRC_00000054
-odo:ARCRC_00000054 rdf:type owl:NamedIndividual ;
-                   owl:sameAs odo:ECSO_00002654 .
-
-
-###  http://purl.dataone.org/odo/ECSO_00002654
-
-###  http://purl.dataone.org/odo/ARCRC_00000505
-odo:ARCRC_00000505 rdf:type owl:NamedIndividual ;
-                   owl:sameAs <https://schema.org/Place> .
-
-
-###  https://schema.org/Place
 
 ###  http://purl.dataone.org/odo/ARCRC_00000507
 odo:ARCRC_00000507 rdf:type owl:NamedIndividual ,
@@ -1443,8 +1406,6 @@ odo:ARCRC_00000507 rdf:type owl:NamedIndividual ,
                    rdfs:seeAlso obo:GAZ_00001507 .
 
 
-###  http://purl.obolibrary.org/obo/GAZ_00001507
-
 ###  http://purl.dataone.org/odo/ARCRC_00000508
 odo:ARCRC_00000508 rdf:type owl:NamedIndividual ,
                             odo:ARCRC_00000505 ;
@@ -1454,8 +1415,6 @@ odo:ARCRC_00000508 rdf:type owl:NamedIndividual ,
                    rdfs:label "Greenland Ice Sheet"@en ;
                    rdfs:seeAlso obo:GAZ_00011748 .
 
-
-###  http://purl.obolibrary.org/obo/GAZ_00011748
 
 ###  http://purl.dataone.org/odo/ARCRC_00000509
 odo:ARCRC_00000509 rdf:type owl:NamedIndividual ,
@@ -1468,49 +1427,6 @@ odo:ARCRC_00000509 rdf:type owl:NamedIndividual ,
 
 
 ###  http://purl.obolibrary.org/obo/GAZ_00000323
-
-###  http://purl.dataone.org/odo/ARCRC_00000518
-odo:ARCRC_00000518 rdf:type owl:NamedIndividual ;
-                   owl:sameAs <http://www.w3.org/ns/prov#wasInfluencedBy> .
-
-
-###  http://www.w3.org/ns/prov#wasInfluencedBy
-
-###  http://purl.dataone.org/odo/ECSO_00000324
-odo:ECSO_00000324 rdf:type owl:NamedIndividual ;
-                  owl:sameAs obo:ENVO_04000013 ;
-                  oboInOwl:id "ECSO_00000324" ;
-                  rdfs:label "Particulate Organic Carbon" ;
-                  skos:altLabel "POC" .
-
-
-###  http://purl.obolibrary.org/obo/ENVO_04000013
-
-###  http://purl.dataone.org/odo/ECSO_00000516
-odo:ECSO_00000516 rdf:type owl:NamedIndividual .
-
-
-###  http://purl.dataone.org/odo/ECSO_00001205
-odo:ECSO_00001205 rdf:type owl:NamedIndividual .
-
-
-###  http://purl.dataone.org/odo/ECSO_00001523
-odo:ECSO_00001523 rdf:type owl:NamedIndividual .
-
-
-###  http://purl.dataone.org/odo/ECSO_00001747
-odo:ECSO_00001747 rdf:type owl:NamedIndividual .
-
-
-###  http://purl.dataone.org/odo/ECSO_00002654
-odo:ECSO_00002654 rdf:type owl:NamedIndividual .
-
-
-###  http://purl.obolibrary.org/obo/ENVO_04000013
-obo:ENVO_04000013 rdf:type owl:NamedIndividual .
-
-
-###  http://purl.obolibrary.org/obo/GAZ_00000323
 obo:GAZ_00000323 rdf:type owl:NamedIndividual .
 
 
@@ -1520,18 +1436,6 @@ obo:GAZ_00001507 rdf:type owl:NamedIndividual .
 
 ###  http://purl.obolibrary.org/obo/GAZ_00011748
 obo:GAZ_00011748 rdf:type owl:NamedIndividual .
-
-
-###  http://www.purl.dataone.org/odo/ECSO_00010076
-<http://www.purl.dataone.org/odo/ECSO_00010076> rdf:type owl:NamedIndividual .
-
-
-###  http://www.w3.org/ns/prov#wasInfluencedBy
-<http://www.w3.org/ns/prov#wasInfluencedBy> rdf:type owl:NamedIndividual .
-
-
-###  https://schema.org/Place
-<https://schema.org/Place> rdf:type owl:NamedIndividual .
 
 
 #################################################################
