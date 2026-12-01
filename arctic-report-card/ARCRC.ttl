@@ -154,10 +154,6 @@ skos:broadMatch rdf:type owl:AnnotationProperty .
 skos:closeMatch rdf:type owl:AnnotationProperty .
 
 
-###  http://www.w3.org/2004/02/skos/core#exactMatch
-skos:exactMatch rdf:type owl:AnnotationProperty .
-
-
 ###  http://www.w3.org/2004/02/skos/core#narrowMatch
 skos:narrowMatch rdf:type owl:AnnotationProperty .
 
@@ -385,7 +381,7 @@ odo:ARCRC_00000018 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign, 'Precipitation.'" ;
                    rdfs:label "precipitation"@en ;
-                   skos:exactMatch <http://purl.obolibrary.org/obo/ENVO_01000703> .
+                   skos:closeMatch <http://purl.obolibrary.org/obo/ENVO_01000703> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000019
@@ -420,7 +416,7 @@ odo:ARCRC_00000021 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon abundance"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/SALMON_00000504> .
+                   owl:equivalentClass <http://purl.dataone.org/odo/SALMON_00000504> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000022
@@ -431,7 +427,7 @@ odo:ARCRC_00000022 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon run size"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/SALMON_00000573> .
+                   skos:closeMatch <http://purl.dataone.org/odo/SALMON_00000573> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000023
@@ -443,7 +439,7 @@ odo:ARCRC_00000023 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon harvest count"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/SALMON_00000491> .
+                   owl:equivalentClass <http://purl.dataone.org/odo/SALMON_00000491> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000024
@@ -467,7 +463,7 @@ odo:ARCRC_00000025 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon body length"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/SALMON_00000127> .
+                   skos:broadMatch <http://purl.dataone.org/odo/SALMON_00000127> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000026
@@ -572,7 +568,7 @@ odo:ARCRC_00000034 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Geese of North America'" ;
                    rdfs:label "species abundance"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/ECSO_00001688> .
+                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00001688> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000035
@@ -960,7 +956,7 @@ odo:ARCRC_00000070 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling'" ;
                    rdfs:label "carbon flux"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/ECSO_00001105> .
+                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00001105> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000071
@@ -983,7 +979,7 @@ odo:ARCRC_00000072 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign, 'Surface Air Temperature'" ;
                    rdfs:label "mean sea level pressure"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/ECSO_00001650> .
+                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00001650> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000073
@@ -1107,7 +1103,7 @@ odo:ARCRC_00000084 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling'" ;
                    rdfs:label "fire carbon emissions"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/ECSO_00000013> .
+                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00000013> .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000085
 odo:ARCRC_00000085 rdf:type owl:Class ;
@@ -1173,7 +1169,7 @@ odo:ARCRC_00000091 rdf:type owl:Class ;
                    dc:date "2025-12-08T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Atlantification of the Arctic Ocean'" ;
                    rdfs:label "conductivity"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/ECSO_00001534> .
+                   owl:equivalentClass <http://purl.dataone.org/odo/ECSO_00001534> .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000092
 odo:ARCRC_00000092 rdf:type owl:Class ;
@@ -1183,7 +1179,7 @@ odo:ARCRC_00000092 rdf:type owl:Class ;
                    dc:date "2025-12-08T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Atlantification of the Arctic Ocean' and 'Warming Waters and Borealization'" ;
                    rdfs:label "water temperature"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/ECSO_00001227> .
+                   owl:equivalentClass <http://purl.dataone.org/odo/ECSO_00001227> .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000093
 odo:ARCRC_00000093 rdf:type owl:Class ;
@@ -1193,7 +1189,7 @@ odo:ARCRC_00000093 rdf:type owl:Class ;
                    dc:date "2025-12-08T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Atlantification of the Arctic Ocean'" ;
                    rdfs:label "water depth"@en ;
-                   skos:exactMatch <http://purl.dataone.org/odo/ECSO_00001203> .
+                   owl:equivalentClass <http://purl.dataone.org/odo/ECSO_00001203> .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000094
 odo:ARCRC_00000094 rdf:type owl:Class ;
