@@ -150,6 +150,10 @@ skos:broadMatch rdf:type owl:AnnotationProperty .
 skos:closeMatch rdf:type owl:AnnotationProperty .
 
 
+###  http://www.w3.org/2004/02/skos/core#exactMatch
+skos:exactMatch rdf:type owl:AnnotationProperty .
+
+
 ###  http://www.w3.org/2004/02/skos/core#narrowMatch
 skos:narrowMatch rdf:type owl:AnnotationProperty .
 
@@ -1092,7 +1096,7 @@ odo:ARCRC_00000083 rdf:type owl:Class ;
                    obo:IAO_0000119 "burned area as defined at https://www.earthdata.nasa.gov/topics/human-dimensions/burned-area#" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
-                   dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling'" ;
+                   dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling' and Frostbite, 'Arctic Wildfires'" ;
                    rdfs:label "burned area"@en ;
                    skos:narrowMatch <http://purl.dataone.org/odo/ECSO_00001117> .
 
@@ -1104,7 +1108,7 @@ odo:ARCRC_00000084 rdf:type owl:Class ;
                    obo:IAO_0000119 "fire carbon emissions as defined at https://ww2.arb.ca.gov/resources/documents/frequently-asked-questions-wildfire-emissions" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
-                   dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling'" ;
+                   dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling' and Frostbite, 'Arctic Wildfires'" ;
                    rdfs:label "fire carbon emissions"@en ;
                    skos:closeMatch <http://purl.dataone.org/odo/ECSO_00000013> .
 
@@ -1283,6 +1287,43 @@ odo:ARCRC_00000102 rdf:type owl:Class ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign, 'Greenland Ice Sheet'" ;
                    rdfs:label "wet snow extent"@en .
+
+###  http://purl.dataone.org/odo/ARCRC_00000103
+odo:ARCRC_00000103 rdf:type owl:Class ;
+                   rdfs:subClassOf odo:ARCRC_00000040 ;
+                   obo:IAO_0000115 "Occurrences of pyrocumulonimbus (cumulonimbus flammagenitus), which is a cumulonimbus cloud that is clearly observed to have originated as a consequence of localized natural heat sources, such as forest fires or wildfires." ;
+                   obo:IAO_0000119 "adapted from flammagenitus as defined in the World Meteorological Organization International Cloud Atlas, Section 2.1.3.6.1, https://cloudatlas.wmo.int/en/flammagenitus.html" ;
+                   dc:creator <http://orcid.org/0009-0007-8384-5074> ;
+                   dc:date "2026-12-02T00:00:00Z"^^xsd:dateTime ;
+                   dc:description "This Key Variable is used to inform Frostbite, 'Arctic Wildfires'" ;
+                   rdfs:label "pyrocumulonimbus events"@en ;
+                   skos:altLabel "pyroCb events" ;
+                   skos:relatedMatch obo:ENVO_01000787 .
+
+###  http://purl.dataone.org/odo/ARCRC_00000104
+odo:ARCRC_00000104 rdf:type owl:Class ;
+                   rdfs:subClassOf odo:ARCRC_00000040 ;
+                   obo:IAO_0000115 "The components of the Canadian Forest Fire Weather Index (FWI) System, which consists of six components: three primary subindexes representing fuel moisture, two intermediate subindexes representing rate of spread and fuel consumption, and a final index representing fire intensity as energy output rate per unit length of fire front. The components are determined from daily noon readings of temperature, relative humidity, wind speed, and rain." ;
+                   obo:IAO_0000119 "adapted from Van Wagner, C.E. (1987) Development and Structure of the Canadian Forest Fire Weather Index System, Forestry Technical Report 35, Canadian Forestry Service, Ottawa" ;
+                   dc:creator <http://orcid.org/0009-0007-8384-5074> ;
+                   dc:date "2026-12-02T00:00:00Z"^^xsd:dateTime ;
+                   dc:description "This Key Variable is used to inform Frostbite, 'Arctic Wildfires'" ;
+                   rdfs:label "fire weather indices"@en ;
+                   skos:altLabel "CFFDRS fire weather indices" ,
+                                 "FWI System" ;
+                   skos:narrowMatch <http://vocab.nerc.ac.uk/standard_name/canadian_fire_weather_index/> .
+
+###  http://purl.dataone.org/odo/ARCRC_00000105
+odo:ARCRC_00000105 rdf:type owl:Class ;
+                   rdfs:subClassOf odo:ARCRC_00000040 ;
+                   obo:IAO_0000115 "The product of the irradiance (the power per unit area) of a biomass fire and the corresponding fire area." ;
+                   obo:IAO_0000119 "fire radiative power as defined in the CF Standard Name Table at http://vocab.nerc.ac.uk/standard_name/fire_radiative_power/" ;
+                   dc:creator <http://orcid.org/0009-0007-8384-5074> ;
+                   dc:date "2026-12-02T00:00:00Z"^^xsd:dateTime ;
+                   dc:description "This Key Variable is used to inform Frostbite, 'Arctic Wildfires'" ;
+                   rdfs:label "fire radiative power"@en ;
+                   skos:altLabel "FRP" ;
+                   skos:exactMatch <http://vocab.nerc.ac.uk/standard_name/fire_radiative_power/> .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000500
 odo:ARCRC_00000500 rdf:type owl:Class ;
