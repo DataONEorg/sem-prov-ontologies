@@ -10,6 +10,7 @@
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix envo: <http://purl.obolibrary.org/obo/envo#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix terms: <http://purl.org/dc/terms/> .
@@ -17,10 +18,10 @@
 @base <http://purl.dataone.org/odo/ARCRC> .
 
 <http://purl.dataone.org/odo/ARCRC> rdf:type owl:Ontology ;
-                                     owl:versionIRI <http://purl.dataone.org/odo/ARCRC.owl/0.12.0> ;
+                                     owl:versionIRI <http://purl.dataone.org/odo/ARCRC.owl/0.14.0> ;
                                      owl:imports odo:ECSO8.owl ,
                                                  <http://www.opengis.net/ont/geosparql> ;
-                                     dc:date "2024-12-05T11:02:10-07:00"^^xsd:dateTimeStamp ;
+                                     dc:date "2026-12-04T12:00:00-08:00"^^xsd:dateTimeStamp ;
                                      terms:creator [ sdo:affiliation [ sdo:identifier <https://ror.org/0146z4r19> ;
                                                                        sdo:name "National Center for Ecological Analysis and Synthesis" ;
                                                                        sdo:url "https://www.nceas.ucsb.edu/"^^xsd:anyURI
@@ -54,7 +55,7 @@
                                      terms:title "Arctic Report Card Ontology"@en ;
                                      doap:GitRepository "https://github.com/DataONEorg/sem-prov-ontologies" ;
                                      doap:bug-database "https://github.com/DataONEorg/sem-prov-ontologies/issues" ;
-                                     owl:versionInfo "0.12.0" .
+                                     owl:versionInfo "0.14.0" .
 
 #################################################################
 #    Annotation properties
@@ -188,7 +189,11 @@ axiom = calculatedUsing only (Sea Ice Extent and Sea Ice Concentration)""" ;
 
 ###  http://purl.dataone.org/odo/ARCRC_00000518
 odo:ARCRC_00000518 rdf:type owl:ObjectProperty ;
-                   owl:equivalentProperty <http://www.w3.org/ns/prov#wasInfluencedBy> .
+                   owl:equivalentProperty prov:wasInfluencedBy .
+
+
+###  http://www.w3.org/ns/prov#wasInfluencedBy
+prov:wasInfluencedBy rdf:type owl:ObjectProperty .
 
 
 #################################################################
@@ -274,7 +279,7 @@ odo:ARCRC_00000006 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0000-0002-5300-3075> ;
                    dc:date "2020-11-04T19:43:19Z"^^xsd:dateTime ;
                    rdfs:label "Sea Surface Temperature Indicator"@en ;
-                   skos:relatedMatch <http://purl.dataone.org/odo/ECSO_00001523> ;
+                   skos:relatedMatch odo:ECSO_00001523 ;
                    skos:altLabel """SST
 temperature of sea surface
 ocean surface temperature
@@ -288,7 +293,7 @@ odo:ARCRC_00000007 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0000-0002-5300-3075> ;
                    dc:date "2020-11-04T19:43:23Z"^^xsd:dateTime ;
                    rdfs:label "Sea Ice Indicator"@en ;
-                   skos:relatedMatch <http://purl.obolibrary.org/obo/ENVO_00002200> .
+                   skos:relatedMatch obo:ENVO_00002200 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000008
@@ -299,7 +304,7 @@ odo:ARCRC_00000008 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    rdfs:label "Precipitation Indicator"@en ;
-                   skos:relatedMatch <http://purl.obolibrary.org/obo/ENVO_01000703> .
+                   skos:relatedMatch obo:ENVO_01000703 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000009
@@ -350,7 +355,7 @@ odo:ARCRC_00000015 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    rdfs:label "Subsea Permafrost Indicator"@en ;
-                   skos:broadMatch <http://www.purl.dataone.org/odo/ECSO_00010130> .
+                   skos:relatedMatch <http://www.purl.dataone.org/odo/ECSO_00010130> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000016
@@ -371,7 +376,7 @@ odo:ARCRC_00000017 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    rdfs:label "Western Alaska Salmon Indicator"@en ;
-                   skos:narrowMatch <http://purl.dataone.org/odo/SALMON_00000571> .
+                   skos:relatedMatch odo:SALMON_00000571 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000018
@@ -383,7 +388,7 @@ odo:ARCRC_00000018 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign, 'Precipitation.'" ;
                    rdfs:label "precipitation"@en ;
-                   skos:closeMatch <http://purl.obolibrary.org/obo/ENVO_01000703> .
+                   skos:relatedMatch obo:ENVO_01000703 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000019
@@ -395,7 +400,7 @@ odo:ARCRC_00000019 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Subsea Permafrost'" ;
                    rdfs:label "total ice content"@en ;
-                   skos:narrowMatch <http://purl.dataone.org/odo/ECSO_00002173> .
+                   skos:relatedMatch odo:ECSO_00002173 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000020
@@ -418,7 +423,7 @@ odo:ARCRC_00000021 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon abundance"@en ;
-                   owl:equivalentClass <http://purl.dataone.org/odo/SALMON_00000504> .
+                   owl:equivalentClass odo:SALMON_00000504 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000022
@@ -429,7 +434,7 @@ odo:ARCRC_00000022 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon run size"@en ;
-                   skos:closeMatch <http://purl.dataone.org/odo/SALMON_00000573> .
+                   owl:equivalentClass odo:SALMON_00000573 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000023
@@ -441,7 +446,7 @@ odo:ARCRC_00000023 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon harvest count"@en ;
-                   owl:equivalentClass <http://purl.dataone.org/odo/SALMON_00000491> .
+                   owl:equivalentClass odo:SALMON_00000491 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000024
@@ -453,8 +458,8 @@ odo:ARCRC_00000024 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon fecundity"@en ;
-                   skos:narrowMatch <http://purl.dataone.org/odo/SALMON_00000476> ;
-                   skos:relatedMatch <http://purl.dataone.org/odo/SALMON_00000622> .
+                   skos:broadMatch odo:SALMON_00000476 ;
+                   skos:relatedMatch odo:SALMON_00000622 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000025
@@ -465,7 +470,7 @@ odo:ARCRC_00000025 rdf:type owl:Class ;
                    dc:date "2024-07-30T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Western Alaska Salmon'" ;
                    rdfs:label "salmon body length"@en ;
-                   skos:broadMatch <http://purl.dataone.org/odo/SALMON_00000127> .
+                   skos:broadMatch odo:SALMON_00000127 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000026
@@ -488,7 +493,7 @@ odo:ARCRC_00000027 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Satellite Record of Pan-Arctic Maritime Ship Traffic'" ;
                    rdfs:label "ship type"@en ;
-                   skos:narrowMatch <http://snomed.info/id/224673002> .
+                   skos:relatedMatch <http://snomed.info/id/224673002> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000028
@@ -524,8 +529,7 @@ odo:ARCRC_00000030 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Satellite Record of Pan-Arctic Maritime Ship Traffic'" ;
                    rdfs:label "black carbon emissions"@en ;
-                   skos:broadMatch <http://purl.dataone.org/odo/ECSO_00000536> ;
-                   skos:broadMatch <http://purl.dataone.org/odo/ECSO_00000614> .    
+                   skos:broadMatch odo:ECSO_00001105 .    
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000031
@@ -570,7 +574,7 @@ odo:ARCRC_00000034 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Geese of North America'" ;
                    rdfs:label "species abundance"@en ;
-                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00001688> .
+                   skos:broadMatch odo:ECSO_00001688 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000035
@@ -604,7 +608,7 @@ odo:ARCRC_00000037 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Arctic Pollinators'" ;
                    rdfs:label "relative abundance"@en ;
-                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00001688> .
+                   skos:closeMatch odo:ECSO_00002822 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000038
@@ -627,7 +631,7 @@ odo:ARCRC_00000039 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'River Discharge'" ;
                    rdfs:label "river discharge rate"@en ;
-                   skos:narrowMatch <http://purl.dataone.org/odo/ECSO_00002410> .
+                   skos:broadMatch odo:ECSO_00002410 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000040
@@ -652,7 +656,7 @@ odo:ARCRC_00000041 rdf:type owl:Class ;
 ###  http://purl.dataone.org/odo/ARCRC_00000042
 odo:ARCRC_00000042 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000040 ;
-                   skos:closeMatch <http://www.purl.dataone.org/odo/ECSO_00010076> .
+                   owl:equivalentClass <http://www.purl.dataone.org/odo/ECSO_00010076> .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000043
@@ -763,7 +767,7 @@ odo:ARCRC_00000053 rdf:type owl:Class ;
 ###  http://purl.dataone.org/odo/ARCRC_00000054
 odo:ARCRC_00000054 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000501 ;
-                   skos:closeMatch odo:ECSO_00002654 .
+                   skos:exactMatch odo:ECSO_00002654 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000055
@@ -963,7 +967,7 @@ odo:ARCRC_00000070 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling'" ;
                    rdfs:label "carbon flux"@en ;
-                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00001105> .
+                   skos:exactMatch odo:ECSO_00001105 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000071
@@ -986,7 +990,7 @@ odo:ARCRC_00000072 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign, 'Surface Air Temperature'" ;
                    rdfs:label "mean sea level pressure"@en ;
-                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00001650> .
+                   skos:exactMatch odo:ECSO_00001650 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000073
@@ -1098,7 +1102,7 @@ odo:ARCRC_00000083 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling' and Frostbite, 'Arctic Wildfires'" ;
                    rdfs:label "burned area"@en ;
-                   skos:narrowMatch <http://purl.dataone.org/odo/ECSO_00001117> .
+                   skos:broadMatch odo:ECSO_00001117 .
 
 
 ###  http://purl.dataone.org/odo/ARCRC_00000084
@@ -1110,7 +1114,7 @@ odo:ARCRC_00000084 rdf:type owl:Class ;
                    dc:date "2024-11-21T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Arctic Carbon Cycling' and Frostbite, 'Arctic Wildfires'" ;
                    rdfs:label "fire carbon emissions"@en ;
-                   skos:closeMatch <http://purl.dataone.org/odo/ECSO_00000013> .
+                   skos:closeMatch odo:ECSO_00000013 .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000085
 odo:ARCRC_00000085 rdf:type owl:Class ;
@@ -1176,7 +1180,7 @@ odo:ARCRC_00000091 rdf:type owl:Class ;
                    dc:date "2025-12-08T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Atlantification of the Arctic Ocean'" ;
                    rdfs:label "conductivity"@en ;
-                   owl:equivalentClass <http://purl.dataone.org/odo/ECSO_00001534> .
+                   owl:equivalentClass odo:ECSO_00001534 .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000092
 odo:ARCRC_00000092 rdf:type owl:Class ;
@@ -1186,7 +1190,7 @@ odo:ARCRC_00000092 rdf:type owl:Class ;
                    dc:date "2025-12-08T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Atlantification of the Arctic Ocean' and 'Warming Waters and Borealization'" ;
                    rdfs:label "water temperature"@en ;
-                   owl:equivalentClass <http://purl.dataone.org/odo/ECSO_00001227> .
+                   owl:equivalentClass odo:ECSO_00001227 .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000093
 odo:ARCRC_00000093 rdf:type owl:Class ;
@@ -1196,30 +1200,32 @@ odo:ARCRC_00000093 rdf:type owl:Class ;
                    dc:date "2025-12-08T19:43:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Other Indicator, 'Atlantification of the Arctic Ocean'" ;
                    rdfs:label "water depth"@en ;
-                   owl:equivalentClass <http://purl.dataone.org/odo/ECSO_00001203> .
+                   owl:equivalentClass odo:ECSO_00001203 .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000094
 odo:ARCRC_00000094 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000513 ;
-                   obo:IAO_0000115 "As the global oceans absorb excess carbon dioxide released to the air, seawater pH declines through time in a process known as ocean acidification. The rate of ocean acidification in the Pacific Arctic Region is 2-4 times higher than the global oceans, where local processes can accelerate acidification." ;
+                   obo:IAO_0000115 "An Arctic Report Card Frostbite indicator that tracks ocean acidification, the decline in seawater pH and carbonate mineral saturation as the ocean absorbs atmospheric carbon dioxide, in Arctic seas." ;
                    obo:IAO_0000119 "Ocean Acidification as defined in the Arctic Report Card 2026 Essay" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
+                   rdfs:comment "2026 Essay finding: the rate of ocean acidification in the Pacific Arctic Region is 2-4 times higher than in the global ocean, as local processes can accelerate acidification." ;
                    rdfs:label "Ocean Acidification Indicator"@en .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000095
 odo:ARCRC_00000095 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000513 ;
-                   obo:IAO_0000115 "Arctic wildfires can dramatically impact ecosystems, carbon cycling, and communities, and are characterized by patterns and trends in burned area, fire intensity, and carbon emissions." ;
+                   obo:IAO_0000115 "An Arctic Report Card Frostbite indicator that characterizes Arctic wildfire activity through patterns and trends in burned area, fire intensity, and carbon emissions." ;
                    obo:IAO_0000119 "Arctic Wildfires as defined in the Arctic Report Card 2026 Essay" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
+                   rdfs:comment "2026 Essay finding: Arctic wildfires can dramatically impact ecosystems, carbon cycling, and communities." ;
                    rdfs:label "Arctic Wildfires Indicator"@en .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000096
 odo:ARCRC_00000096 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000513 ;
-                   obo:IAO_0000115 "The current status of the 20 polar bear subpopulations around the Arctic, including abundance, trends, and impacts of climate warming." ;
+                   obo:IAO_0000115 "An Arctic Report Card Frostbite indicator of the status of the 20 polar bear subpopulations around the Arctic, including their abundance, trends, and the impacts of climate warming." ;
                    obo:IAO_0000119 "Polar Bears as defined in the Arctic Report Card 2026 Essay" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
@@ -1228,32 +1234,36 @@ odo:ARCRC_00000096 rdf:type owl:Class ;
 ###  http://purl.dataone.org/odo/ARCRC_00000097
 odo:ARCRC_00000097 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000513 ;
-                   obo:IAO_0000115 "Shorefast ice continues to decline around the Arctic, with trends toward later formation and earlier breakup and evidence of fewer grounded ridges in some locations, leading to a reduction in annual maximum extent." ;
+                   obo:IAO_0000115 "An Arctic Report Card Frostbite indicator that tracks the extent and seasonal timing (formation and breakup) of shorefast sea ice around the Arctic." ;
                    obo:IAO_0000119 "Shorefast Ice as defined in the Arctic Report Card 2026 Essay" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
+                   rdfs:comment "2026 Essay finding: shorefast ice continues to decline around the Arctic, with trends toward later formation and earlier breakup and evidence of fewer grounded ridges in some locations, leading to a reduction in annual maximum extent." ;
                    rdfs:label "Shorefast Ice Indicator"@en .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000098
 odo:ARCRC_00000098 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000040 ;
                    obo:IAO_0000115 "A system which is composed of carbon-based chemical entities dissolved in or otherwise part of an ocean or sea and the atmosphere adjacent to it, undergoing constant exchange through biogeochemical cycling. To measure the state and dynamics of the ocean's carbonate system, at least two of the following qualities must be measured: Dissolved Inorganic Carbon (DIC), Total Alkalinity (TA), Partial pressure of carbon dioxide (pCO2), and pH." ;
-                   obo:IAO_0000119 "carbonate system of ocean water as defined in the Environment Ontology (ENVO) at http://purl.obolibrary.org/obo/ENVO_01001497" ;
+                   obo:IAO_0000119 "adapted from carbonate system of ocean water as defined in the Environment Ontology (ENVO) at http://purl.obolibrary.org/obo/ENVO_01001497" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Ocean Acidification'" ;
                    rdfs:label "marine carbonate chemistry"@en ;
+                   skos:altLabel "seawater carbonate system" ;
                    skos:closeMatch obo:ENVO_01001497 .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000099
 odo:ARCRC_00000099 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000040 ;
-                   obo:IAO_0000115 "The presence of fast ice (also known as shorefast ice), which is sea ice which forms and remains fast along the coast, where it is attached to the shore, to an ice wall, to an ice front, between shoals or grounded icebergs." ;
+                   obo:IAO_0000115 "The presence of fast (shorefast or landfast) ice: sea ice that forms and remains attached to the shore, an ice wall, or an ice front, or between shoals or grounded icebergs." ;
                    obo:IAO_0000119 "adapted from fast ice as defined in World Meteorological Organization (2015) WMO Sea-Ice Nomenclature, Volumes I, II and III, WMO-No. 259" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Shorefast Ice'" ;
                    rdfs:label "shorefast ice presence"@en ;
+                   skos:altLabel "fast ice presence" ,
+                                 "landfast ice presence" ;
                    skos:broadMatch odo:ECSO_00002525 .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000100
@@ -1270,12 +1280,13 @@ odo:ARCRC_00000100 rdf:type owl:Class ;
 ###  http://purl.dataone.org/odo/ARCRC_00000101
 odo:ARCRC_00000101 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000040 ;
-                   obo:IAO_0000115 "The change in the mass of an ice sheet, or part of an ice sheet, over a stated span of time, where an ice sheet is an ice body that covers an area of continental size, generally defined as covering 50 000 km2 or more." ;
+                   obo:IAO_0000115 "The change in the mass of an ice sheet, or part of an ice sheet, over a stated span of time, where an ice sheet is an ice body that covers an area of continental size, generally defined as covering 50,000 km² or more." ;
                    obo:IAO_0000119 "adapted from mass balance and ice sheet as defined in Cogley, J.G. et al. (2011) Glossary of Glacier Mass Balance and Related Terms, IHP-VII Technical Documents in Hydrology No. 86, IACS Contribution No. 2, UNESCO-IHP, Paris, pp. 53 and 61, https://wgms.ch/downloads/Cogley_etal_2011.pdf" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign, 'Greenland Ice Sheet'" ;
                    rdfs:label "ice sheet mass change"@en ;
+                   skos:altLabel "ice sheet mass balance" ;
                    skos:broadMatch <http://vocab.nerc.ac.uk/standard_name/change_in_land_ice_mass/> .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000102
@@ -1286,7 +1297,9 @@ odo:ARCRC_00000102 rdf:type owl:Class ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-11-25T00:00:00Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign, 'Greenland Ice Sheet'" ;
-                   rdfs:label "wet snow extent"@en .
+                   rdfs:label "wet snow extent"@en ;
+                   skos:altLabel "melt extent" ,
+                                 "surface melt extent" .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000103
 odo:ARCRC_00000103 rdf:type owl:Class ;
@@ -1303,14 +1316,15 @@ odo:ARCRC_00000103 rdf:type owl:Class ;
 ###  http://purl.dataone.org/odo/ARCRC_00000104
 odo:ARCRC_00000104 rdf:type owl:Class ;
                    rdfs:subClassOf odo:ARCRC_00000040 ;
-                   obo:IAO_0000115 "The components of the Canadian Forest Fire Weather Index (FWI) System, which consists of six components: three primary subindexes representing fuel moisture, two intermediate subindexes representing rate of spread and fuel consumption, and a final index representing fire intensity as energy output rate per unit length of fire front. The components are determined from daily noon readings of temperature, relative humidity, wind speed, and rain." ;
+                   obo:IAO_0000115 "The components of the Canadian Forest Fire Weather Index (FWI) System, which consists of six components: three primary subindexes representing fuel moisture, two intermediate subindexes representing rate of spread and fuel consumption, and a final index representing fire intensity as energy output rate per unit length of fire front. The components are determined from daily local-noon readings of temperature, relative humidity, wind speed, and 24-hour precipitation." ;
                    obo:IAO_0000119 "adapted from Van Wagner, C.E. (1987) Development and Structure of the Canadian Forest Fire Weather Index System, Forestry Technical Report 35, Canadian Forestry Service, Ottawa" ;
                    dc:creator <http://orcid.org/0009-0007-8384-5074> ;
                    dc:date "2026-12-02T00:00:00Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Frostbite, 'Arctic Wildfires'" ;
-                   rdfs:label "fire weather indices"@en ;
+                   rdfs:label "Canadian Fire Weather Index System components"@en ;
                    skos:altLabel "CFFDRS fire weather indices" ,
-                                 "FWI System" ;
+                                 "FWI System" ,
+                                 "fire weather indices" ;
                    skos:narrowMatch <http://vocab.nerc.ac.uk/standard_name/canadian_fire_weather_index/> .
 
 ###  http://purl.dataone.org/odo/ARCRC_00000105
@@ -1433,6 +1447,22 @@ odo:ECSO_00000324 rdf:type owl:Class ;
                   skos:altLabel "POC" .
 
 
+###  http://purl.dataone.org/odo/SALMON_00000491
+odo:SALMON_00000491 rdf:type owl:Class .
+
+
+###  http://purl.dataone.org/odo/SALMON_00000504
+odo:SALMON_00000504 rdf:type owl:Class .
+
+
+###  http://purl.dataone.org/odo/SALMON_00000573
+odo:SALMON_00000573 rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/ENVO_04000013
+obo:ENVO_04000013 rdf:type owl:Class .
+
+
 #################################################################
 #    Individuals
 #################################################################
@@ -1514,6 +1544,7 @@ odo:ARCRC_00000048 obo:IAO_0000115 "Chlorophyll-a is a specific form of chloroph
                    dc:creator <http://orcid.org/0000-0002-5300-3075> ;
                    dc:date "2020-11-05T23:10:23Z"^^xsd:dateTime ;
                    dc:description "This Key Variable is used to inform Vital Sign 'Arctic Ocean Primary Productivity.' See the 2019 Essay here: https://arctic.noaa.gov/Report-Card/Report-Card-2019/ArtMID/7916/ArticleID/839/Arctic-Ocean-Primary-Productivity-The-Response-of-Marine-Algae-to-Climate-Warming-and-Sea-Ice-Decline" ;
+                   rdfs:comment "The definition is copied unchanged from ECSO_00000516 and describes the chlorophyll-a molecule rather than its concentration; this should be corrected in ECSO." ;
                    rdfs:label "chlorophyll-a concentration"@en .
 
 
